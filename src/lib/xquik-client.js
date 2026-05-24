@@ -217,7 +217,19 @@ export function registerXquikTools(server) {
   ]
 
   for (const tool of tools) {
-    server.tool(tool.name, tool.annotations, tool.inputSchema, tool.handler)
+    server.registerTool(
+      tool.name,
+      {
+        title: tool.annotations.title,
+        description: tool.annotations.description,
+        inputSchema: tool.inputSchema,
+        annotations: {
+          readOnlyHint: tool.annotations.readOnlyHint,
+          destructiveHint: tool.annotations.destructiveHint
+        }
+      },
+      tool.handler
+    )
   }
 
   return tools.map((tool) => tool.name)

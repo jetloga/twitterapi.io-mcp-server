@@ -90,8 +90,8 @@ describe('Hermes Tweet/Xquik client', () => {
   it('should register four Hermes Tweet tools', () => {
     const registrations = []
     const server = {
-      tool: vi.fn((name, annotations, inputSchema, handler) => {
-        registrations.push({ name, annotations, inputSchema, handler })
+      registerTool: vi.fn((name, definition, handler) => {
+        registrations.push({ name, definition, handler })
       })
     }
 
@@ -104,8 +104,9 @@ describe('Hermes Tweet/Xquik client', () => {
       'xquik_tweet_create'
     ])
     expect(registrations).toHaveLength(4)
-    expect(registrations[0].annotations.readOnlyHint).toBe(true)
-    expect(registrations[3].annotations.readOnlyHint).toBe(false)
+    expect(registrations[0].definition.annotations.readOnlyHint).toBe(true)
+    expect(registrations[0].definition.description).toContain('Hermes Tweet')
+    expect(registrations[3].definition.annotations.readOnlyHint).toBe(false)
   })
 
   it('should require an account for the Hermes Tweet create tool', async () => {
@@ -113,8 +114,8 @@ describe('Hermes Tweet/Xquik client', () => {
     delete process.env.HERMES_TWEET_ACCOUNT
     const registrations = []
     const server = {
-      tool: vi.fn((name, annotations, inputSchema, handler) => {
-        registrations.push({ name, annotations, inputSchema, handler })
+      registerTool: vi.fn((name, definition, handler) => {
+        registrations.push({ name, definition, handler })
       })
     }
 
