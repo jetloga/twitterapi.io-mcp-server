@@ -32,6 +32,16 @@ npm install
 export TWITTERAPI_IO_API_KEY=your_api_key
 ```
 
+Optional Hermes Tweet/Xquik tools can be enabled with:
+
+```bash
+export XQUIK_API_KEY=xq_example
+export XQUIK_ACCOUNT=@your_connected_account
+export XQUIK_BASE_URL=https://xquik.com
+```
+
+`HERMES_TWEET_API_KEY` and `HERMES_TWEET_ACCOUNT` are also accepted as aliases.
+
 ### Start Server
 
 ```bash
@@ -57,6 +67,20 @@ Add to your MCP client config (e.g., Kiro, Claude Desktop):
 ```
 
 ## Available Tools (24)
+
+The server also registers 4 optional Hermes Tweet/Xquik companion tools. These
+tools do not replace the generated twitterapi.io catalog; they provide a direct
+Hermes Tweet path for common X workflows when Xquik credentials are configured.
+
+| Tool | Description |
+|------|-------------|
+| `xquik_tweet_search` | Search X/Twitter through Hermes Tweet |
+| `xquik_tweet_get` | Fetch a tweet by ID through Hermes Tweet |
+| `xquik_user_lookup` | Fetch an X user profile through Hermes Tweet |
+| `xquik_tweet_create` | Create a tweet through Hermes Tweet |
+
+`xquik_tweet_create` requires either an `account` argument or `XQUIK_ACCOUNT` /
+`HERMES_TWEET_ACCOUNT` in the environment.
 
 ### User Tools
 | Tool | Description |
@@ -105,6 +129,11 @@ Add to your MCP client config (e.g., Kiro, Claude Desktop):
 | `TWITTERAPI_IO_API_KEY` | API key (required) | - |
 | `X_API_KEY` | Alternative API key | - |
 | `TWITTER_API_HOST` | API base URL | `https://api.twitterapi.io` |
+| `XQUIK_API_KEY` | Hermes Tweet/Xquik API key for companion tools | - |
+| `HERMES_TWEET_API_KEY` | Alternative Hermes Tweet/Xquik API key | - |
+| `XQUIK_ACCOUNT` | Connected X account for Hermes Tweet write tools | - |
+| `HERMES_TWEET_ACCOUNT` | Alternative connected X account variable | - |
+| `XQUIK_BASE_URL` | Hermes Tweet/Xquik API base URL | `https://xquik.com` |
 | `TWITTER_API_TIMEOUT` | Request timeout (ms) | `30000` |
 | `DEBUG` | Enable debug logging | `false` |
 

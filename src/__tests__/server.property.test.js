@@ -68,7 +68,7 @@ describe('Server Property Tests', () => {
    * with title and description fields, using the non-deprecated API signature.
    */
   describe('Property 1: Tool registration uses correct API signature', () => {
-    it('should call server.tool with annotations object containing title and description', () => {
+    it('should call server.registerTool with annotations object containing title and description', () => {
       fc.assert(
         fc.property(
           fc.array(endpointArb, { minLength: 1, maxLength: 5 }),
@@ -80,8 +80,18 @@ describe('Server Property Tests', () => {
             
             // Create a mock server that captures tool registrations
             const mockServer = {
-              tool: vi.fn((name, annotations, inputSchema, handler) => {
-                registrations.push({ name, annotations, inputSchema, handler })
+              registerTool: vi.fn((name, definition, handler) => {
+                registrations.push({
+                  name,
+                  annotations: {
+                    title: definition.title,
+                    description: definition.description,
+                    readOnlyHint: definition.annotations.readOnlyHint,
+                    destructiveHint: definition.annotations.destructiveHint
+                  },
+                  inputSchema: definition.inputSchema,
+                  handler
+                })
               })
             }
             
@@ -93,8 +103,8 @@ describe('Server Property Tests', () => {
             for (let i = 0; i < registrations.length; i++) {
               const reg = registrations[i]
               
-              // Must have 4 arguments (name, annotations, inputSchema, handler)
-              // This is verified by the mock function signature
+              // Must use the registerTool signature (name, definition, handler).
+              // This is verified by the mock function signature.
               
               // Annotations must be an object
               if (typeof reg.annotations !== 'object' || reg.annotations === null) {
@@ -153,8 +163,18 @@ describe('Server Property Tests', () => {
           
           const registrations = []
           const mockServer = {
-            tool: vi.fn((name, annotations, inputSchema, handler) => {
-              registrations.push({ name, annotations, inputSchema, handler })
+            registerTool: vi.fn((name, definition, handler) => {
+              registrations.push({
+                name,
+                annotations: {
+                  title: definition.title,
+                  description: definition.description,
+                  readOnlyHint: definition.annotations.readOnlyHint,
+                  destructiveHint: definition.annotations.destructiveHint
+                },
+                inputSchema: definition.inputSchema,
+                handler
+              })
             })
           }
           
@@ -186,8 +206,18 @@ describe('Server Property Tests', () => {
           
           const registrations = []
           const mockServer = {
-            tool: vi.fn((name, annotations, inputSchema, handler) => {
-              registrations.push({ name, annotations, inputSchema, handler })
+            registerTool: vi.fn((name, definition, handler) => {
+              registrations.push({
+                name,
+                annotations: {
+                  title: definition.title,
+                  description: definition.description,
+                  readOnlyHint: definition.annotations.readOnlyHint,
+                  destructiveHint: definition.annotations.destructiveHint
+                },
+                inputSchema: definition.inputSchema,
+                handler
+              })
             })
           }
           
@@ -210,8 +240,18 @@ describe('Server Property Tests', () => {
             
             const registrations = []
             const mockServer = {
-              tool: vi.fn((name, annotations, inputSchema, handler) => {
-                registrations.push({ name, annotations, inputSchema, handler })
+              registerTool: vi.fn((name, definition, handler) => {
+                registrations.push({
+                  name,
+                  annotations: {
+                    title: definition.title,
+                    description: definition.description,
+                    readOnlyHint: definition.annotations.readOnlyHint,
+                    destructiveHint: definition.annotations.destructiveHint
+                  },
+                  inputSchema: definition.inputSchema,
+                  handler
+                })
               })
             }
             

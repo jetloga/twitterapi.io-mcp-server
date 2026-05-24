@@ -7,6 +7,7 @@ import { logger } from './lib/logger.js'
 import { parseEndpointDocs } from './lib/parser.js'
 import { buildToolDefinitions } from './lib/schema-builder.js'
 import { callApiForTool } from './lib/api-client.js'
+import { registerXquikTools } from './lib/xquik-client.js'
 
 /**
  * Twitter API MCP Server
@@ -111,11 +112,12 @@ async function main() {
   
   // Register tools with the server
   const registeredNames = registerTools(server, toolDefinitions)
+  const xquikToolNames = registerXquikTools(server)
   
   // Log startup information (Requirement 6.1)
   logger.info('MCP Server started', {
-    toolCount: registeredNames.length,
-    tools: registeredNames
+    toolCount: registeredNames.length + xquikToolNames.length,
+    tools: [...registeredNames, ...xquikToolNames]
   })
 
   // Connect to transport

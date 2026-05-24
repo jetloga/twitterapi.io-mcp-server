@@ -32,6 +32,16 @@ npm install
 export TWITTERAPI_IO_API_KEY=your_api_key
 ```
 
+可选的 Hermes Tweet/Xquik 工具可以使用以下配置启用：
+
+```bash
+export XQUIK_API_KEY=xq_example
+export XQUIK_ACCOUNT=@your_connected_account
+export XQUIK_BASE_URL=https://xquik.com
+```
+
+也支持 `HERMES_TWEET_API_KEY` 和 `HERMES_TWEET_ACCOUNT` 作为别名。
+
 ### 启动服务器
 
 ```bash
@@ -57,6 +67,20 @@ npm start
 ```
 
 ## 可用工具 (24 个)
+
+服务器还会注册 4 个可选的 Hermes Tweet/Xquik 配套工具。这些工具不会
+替换自动生成的 twitterapi.io 工具目录；当配置了 Xquik 凭据时，它们为
+常见 X 工作流提供直接的 Hermes Tweet 路径。
+
+| 工具 | 描述 |
+|------|------|
+| `xquik_tweet_search` | 通过 Hermes Tweet 搜索 X/Twitter |
+| `xquik_tweet_get` | 通过 Hermes Tweet 按 ID 获取推文 |
+| `xquik_user_lookup` | 通过 Hermes Tweet 获取 X 用户资料 |
+| `xquik_tweet_create` | 通过 Hermes Tweet 创建推文 |
+
+`xquik_tweet_create` 需要传入 `account` 参数，或在环境变量中设置
+`XQUIK_ACCOUNT` / `HERMES_TWEET_ACCOUNT`。
 
 ### 用户工具
 | 工具 | 描述 |
@@ -105,6 +129,11 @@ npm start
 | `TWITTERAPI_IO_API_KEY` | API 密钥（必需） | - |
 | `X_API_KEY` | 备选 API 密钥 | - |
 | `TWITTER_API_HOST` | API 基础 URL | `https://api.twitterapi.io` |
+| `XQUIK_API_KEY` | 配套工具使用的 Hermes Tweet/Xquik API 密钥 | - |
+| `HERMES_TWEET_API_KEY` | 备选 Hermes Tweet/Xquik API 密钥 | - |
+| `XQUIK_ACCOUNT` | Hermes Tweet 写入工具使用的已连接 X 账号 | - |
+| `HERMES_TWEET_ACCOUNT` | 备选已连接 X 账号变量 | - |
+| `XQUIK_BASE_URL` | Hermes Tweet/Xquik API 基础 URL | `https://xquik.com` |
 | `TWITTER_API_TIMEOUT` | 请求超时时间（毫秒） | `30000` |
 | `DEBUG` | 启用调试日志 | `false` |
 
