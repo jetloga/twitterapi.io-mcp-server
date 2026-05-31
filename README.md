@@ -32,6 +32,16 @@ npm install
 export TWITTERAPI_IO_API_KEY=your_api_key
 ```
 
+Optional GetXAPI companion tools can be enabled with:
+
+```bash
+export GETXAPI_API_KEY=your_getxapi_api_key
+export GETXAPI_ACCOUNT=@your_connected_account
+export GETXAPI_BASE_URL=https://api.getxapi.com
+# Required for write tools (getxapi_tweet_create):
+export GETXAPI_ENABLE_ACTIONS=true
+```
+
 ### Start Server
 
 ```bash
@@ -57,6 +67,20 @@ Add to your MCP client config (e.g., Kiro, Claude Desktop):
 ```
 
 ## Available Tools (24)
+
+The server also registers 4 optional GetXAPI companion tools. These tools do
+not replace the generated twitterapi.io catalog; they provide a direct GetXAPI
+path for common X workflows when GetXAPI credentials are configured.
+
+| Tool | Description |
+|------|-------------|
+| `getxapi_tweet_search` | Search X/Twitter through GetXAPI |
+| `getxapi_tweet_get` | Fetch a tweet by ID through GetXAPI |
+| `getxapi_user_lookup` | Fetch an X user profile through GetXAPI |
+| `getxapi_tweet_create` | Create a tweet through GetXAPI (requires `GETXAPI_ENABLE_ACTIONS=true`) |
+
+`getxapi_tweet_create` also requires either an `account` argument or
+`GETXAPI_ACCOUNT` in the environment.
 
 ### User Tools
 | Tool | Description |
@@ -105,6 +129,10 @@ Add to your MCP client config (e.g., Kiro, Claude Desktop):
 | `TWITTERAPI_IO_API_KEY` | API key (required) | - |
 | `X_API_KEY` | Alternative API key | - |
 | `TWITTER_API_HOST` | API base URL | `https://api.twitterapi.io` |
+| `GETXAPI_API_KEY` | GetXAPI API key for companion tools | - |
+| `GETXAPI_ACCOUNT` | Connected X account for GetXAPI write tools | - |
+| `GETXAPI_BASE_URL` | GetXAPI API base URL | `https://api.getxapi.com` |
+| `GETXAPI_ENABLE_ACTIONS` | Set to `true` to allow GetXAPI write operations | `false` |
 | `TWITTER_API_TIMEOUT` | Request timeout (ms) | `30000` |
 | `DEBUG` | Enable debug logging | `false` |
 

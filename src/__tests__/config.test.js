@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { config, getApiKey } from '../lib/config.js'
+import { config, getApiKey, getGetxapiAccount, getGetxapiApiKey } from '../lib/config.js'
 
 describe('config module', () => {
   describe('config object', () => {
@@ -19,6 +19,13 @@ describe('config module', () => {
       expect(Array.isArray(config.apiKeyEnvVars)).toBe(true)
       expect(config.apiKeyEnvVars).toContain('TWITTERAPI_IO_API_KEY')
       expect(config.apiKeyEnvVars).toContain('X_API_KEY')
+    })
+
+    it('should have GetXAPI configuration properties', () => {
+      expect(config.getxapiHost).toBeDefined()
+      expect(typeof config.getxapiHost).toBe('string')
+      expect(config.getxapiApiKeyEnvVars).toContain('GETXAPI_API_KEY')
+      expect(config.getxapiAccountEnvVars).toContain('GETXAPI_ACCOUNT')
     })
 
     it('should have debug property as boolean', () => {
@@ -74,6 +81,37 @@ describe('config module', () => {
       process.env.TWITTERAPI_IO_API_KEY = '   '
       process.env.X_API_KEY = 'valid-key'
       expect(getApiKey()).toBe('valid-key')
+    })
+  })
+
+  describe('GetXAPI env helpers', () => {
+    const originalEnv = { ...process.env }
+
+    beforeEach(() => {
+      delete process.env.GETXAPI_API_KEY
+      delete process.env.GETXAPI_ACCOUNT
+    })
+
+    afterEach(() => {
+      process.env = { ...originalEnv }
+    })
+
+    it('should return null when no GetXAPI API key is set', () => {
+      expect(getGetxapiApiKey()).toBeNull()
+    })
+
+    it('should return GETXAPI_API_KEY when set', () => {
+      process.env.GETXAPI_API_KEY = 'primary-getxapi-key'
+      expect(getGetxapiApiKey()).toBe('primary-getxapi-key')
+    })
+
+    it('should return null when no GetXAPI account is set', () => {
+      expect(getGetxapiAccount()).toBeNull()
+    })
+
+    it('should return GETXAPI_ACCOUNT when set', () => {
+      process.env.GETXAPI_ACCOUNT = '@primary'
+      expect(getGetxapiAccount()).toBe('@primary')
     })
   })
 })
