@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import yaml from 'js-yaml'
+import { load as loadYaml } from 'js-yaml'
 import { logger } from './logger.js'
 
 /**
@@ -111,7 +111,7 @@ export function extractYamlBlocks(markdown) {
 export function parseOpenApiYaml(yamlContent, methodHint = null, routeHint = null) {
   let doc
   try {
-    doc = yaml.load(yamlContent)
+    doc = loadYaml(yamlContent)
   } catch (err) {
     // Return null for invalid YAML, caller will handle logging
     return null
